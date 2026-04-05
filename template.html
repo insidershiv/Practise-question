@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    margin: 0;
+    padding: 30px;
+}
+ 
+.container {
+    background: white;
+    padding: 30px;
+}
+ 
+h1 {
+    color: #1A3E6F;
+    margin-bottom: 5px;
+}
+ 
+.section-title {
+    background: #e6e6e6;
+    padding: 8px;
+    font-weight: bold;
+    margin-top: 25px;
+}
+ 
+.row-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.row-table td {
+    border-bottom: 1px dotted #999;
+    padding: 6px 0;
+    vertical-align: top;
+}
+.row-table td:first-child {
+    color: #333;
+    width: 60%;
+}
+.row-table td:last-child {
+    text-align: right;
+}
+ 
+.label {
+    color: #333;
+}
+ 
+.value {
+    font-weight: bold;
+}
+ 
+.sidebar {
+    background: #f4f4f4;
+    padding: 15px;
+    margin-top: 20px;
+}
+ 
+.payment-slip {
+    margin-top: 50px;
+    border-top: 2px dotted #000;
+    padding-top: 20px;
+}
+</style>
+</head>
+<body>
+ 
+<div class="container">
+ 
+<h1>Your Credit Card Account Statement</h1>
+ 
+<!-- PAYMENT INFO -->
+<div class="section-title">PAYMENT INFORMATION</div>
+ 
+<table class="row-table">
+<tr><td>New Balance</td><td class="value">${{ statement_balance }}</td></tr>
+<tr><td>Minimum Payment</td><td class="value">${{ minimum_amount_due }}</td></tr>
+<tr><td>Minimum Payment Due Date</td><td class="value">{{ due_date }}</td></tr>
+</table>
+ 
+<!-- SUMMARY -->
+<div class="section-title">SUMMARY OF YOUR ACCOUNT</div>
+ 
+<table class="row-table">
+<tr><td>Previous Statement Balance</td><td>${{ last_statement_balance }}</td></tr>
+<tr><td>Payments</td><td>${{ total_payments }}</td></tr>
+<tr><td>Interest</td><td>${{ interest_amount }}</td></tr>
+<tr><td>Your New Balance</td><td class="value">${{ statement_balance }}</td></tr>
+<tr><td>Credit Limit</td><td>${{ credit_limit }}</td></tr>
+<tr><td>Cash Advance Limit</td><td>${{ cash_advance_limit }}</td></tr>
+<tr><td>APR</td><td>{{ apr_percent }}%</td></tr>
+</table>
+ 
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <strong>Statement Period:</strong><br>
+    {{ last_statement_date }} to {{ next_statement_date }}<br><br>
+    <strong>Account Number:</strong><br>
+    {{ credit_account_id }}<br><br>
+    <strong>Cardholder:</strong><br>
+    {{ username }}
+</div>
+ 
+<!-- PAYMENT SLIP -->
+<div class="payment-slip">
+    <h3>Payment Slip</h3>
+    Account: {{ credit_account_id }}<br>
+    New Balance: ${{ statement_balance }}<br>
+    Minimum Due: ${{ minimum_amount_due }}<br>
+    Due Date: {{ due_date }}
+</div>
+ 
+</div>
+ 
+</body>
+</html>
+ 
